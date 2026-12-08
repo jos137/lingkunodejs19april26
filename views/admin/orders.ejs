@@ -566,7 +566,9 @@ async function confirmDeleteOrder() {
     }
 }
 
-if (ordersData.length > 0) selectOrder(document.querySelector('.order-card'), 0);
+// Desktop: tampilkan detail order pertama otomatis.
+// Mobile: jangan auto-open; detail hanya terbuka saat kartu diklik.
+if (ordersData.length > 0 && window.innerWidth > 1100) selectOrder(document.querySelector('.order-card'), 0);
 
 function startCountdowns() {
     setInterval(() => {
